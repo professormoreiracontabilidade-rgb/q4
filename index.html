@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Treinamento Pesado - CPC 05 Partes Relacionadas</title>
+<style>
+  :root{
+    --verde:#14532d;
+    --verde2:#166534;
+    --verde3:#22c55e;
+    --amarelo:#facc15;
+    --branco:#ffffff;
+    --cinza:#f1f5f9;
+    --texto:#111827;
+    --erro:#dc2626;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;}
+  body{background:linear-gradient(180deg,var(--verde),#052e16);min-height:100vh;color:var(--texto);}
+  .app{max-width:480px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 0 30px rgba(0,0,0,.25);position:relative;overflow:hidden;}
+  .topo{background:linear-gradient(135deg,var(--verde),var(--verde2));color:white;padding:18px 16px;text-align:center;border-bottom:5px solid var(--amarelo);}
+  .topo h1{font-size:20px;line-height:1.2;font-weight:900;text-transform:uppercase;}
+  .topo p{font-size:13px;margin-top:6px;font-weight:700;color:#dcfce7;}
+  .screen{display:none;padding:18px 16px 92px;animation:fade .25s ease;}
+  .screen.active{display:block;}
+  @keyframes fade{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .card{background:#fff;border-radius:18px;padding:18px;border:2px solid #bbf7d0;box-shadow:0 10px 22px rgba(20,83,45,.15);margin-bottom:14px;}
+  .lock{background:linear-gradient(135deg,#14532d,#166534);color:white;border-radius:20px;padding:22px 18px;text-align:center;margin-top:18px;box-shadow:0 14px 28px rgba(0,0,0,.28);}
+  .lock h2{font-size:27px;color:var(--amarelo);margin-bottom:10px;text-transform:uppercase;}
+  .lock p{font-size:15px;line-height:1.5;color:#f0fdf4;}
+  label{display:block;font-weight:900;margin:14px 0 6px;color:var(--verde);}
+  input{width:100%;padding:14px;border:2px solid #86efac;border-radius:12px;font-size:16px;outline:none;}
+  input:focus{border-color:var(--verde3);box-shadow:0 0 0 4px rgba(34,197,94,.15);}
+  .btn{width:100%;border:none;border-radius:14px;padding:15px 14px;font-size:16px;font-weight:900;cursor:pointer;margin-top:12px;box-shadow:0 7px 0 rgba(0,0,0,.18);}
+  .btn-primary{background:var(--amarelo);color:#1f2937;}
+  .btn-green{background:var(--verde2);color:white;}
+  .btn-light{background:#dcfce7;color:var(--verde);}
+  .erro{display:none;margin-top:10px;background:#fee2e2;color:#991b1b;padding:10px;border-radius:10px;font-weight:800;font-size:14px;}
+  .badge{display:inline-block;background:var(--verde);color:white;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:900;margin-bottom:10px;}
+  h2.titulo{font-size:22px;color:var(--verde);margin-bottom:12px;line-height:1.2;}
+  .questao{font-size:17px;line-height:1.55;color:#111827;white-space:pre-line;}
+  .alternativas{margin-top:14px;display:grid;gap:10px;}
+  .alt{background:#f0fdf4;border:2px solid #bbf7d0;border-radius:12px;padding:12px;font-size:15px;font-weight:700;}
+  .alt.correta{background:#dcfce7;border-color:#16a34a;color:#14532d;}
+  .passo{background:#f0fdf4;border-left:7px solid var(--verde2);border-radius:12px;padding:14px;margin:12px 0;font-size:16px;line-height:1.55;}
+  .formula{background:#14532d;color:white;border-radius:14px;padding:15px;text-align:center;font-size:18px;font-weight:900;margin:14px 0;}
+  .gabarito{background:linear-gradient(135deg,#14532d,#22c55e);color:white;border-radius:18px;padding:18px;text-align:center;margin-top:14px;border:3px solid var(--amarelo);}
+  .gabarito strong{font-size:30px;color:var(--amarelo);display:block;margin-top:5px;}
+  .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:#052e16;padding:10px;display:flex;gap:8px;border-top:4px solid var(--amarelo);}
+  .nav button{flex:1;border:none;border-radius:10px;padding:12px 8px;font-size:13px;font-weight:900;background:#dcfce7;color:#14532d;}
+  .nav button:disabled{opacity:.45;}
+  .sumario{display:flex;gap:8px;justify-content:center;margin-top:10px;}
+  .dot{width:10px;height:10px;border-radius:50%;background:#86efac;}
+  .dot.active{background:var(--amarelo);}
+  .rodape{font-size:12px;text-align:center;color:#065f46;margin-top:18px;font-weight:800;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topo">
+    <h1>Curso de Contabilidade<br>Professor Moreira</h1>
+    <p>TREINAMENTO PESADO • CPC 05 (R1)</p>
+  </div>
+
+  <section id="s0" class="screen active">
+    <div class="lock">
+      <h2>Treinamento Pesado</h2>
+      <p>“A educação é o passaporte para o futuro, pois o amanhã pertence àqueles que se preparam para ele </p>
+    </div>
+    <div class="card">
+      <label for="nome">Nome do aluno</label>
+      <input id="nome" placeholder="Digite seu nome" autocomplete="name">
+      <label for="whats">WhatsApp</label>
+      <input id="whats" placeholder="Digite seu WhatsApp com DDD" inputmode="numeric" autocomplete="tel">
+      <button class="btn btn-primary" onclick="liberar()">Enviar WhatsApp e Liberar Material</button>
+      <div id="erro" class="erro">Preencha nome e WhatsApp para liberar.</div>
+    </div>
+    <div class="rodape">WhatsApp Professor Moreira: 61 98532-3574</div>
+  </section>
+
+  <section id="s1" class="screen">
+    <div class="card">
+      <span class="badge">Questão</span>
+      <h2 class="titulo">Partes Relacionadas — CPC 05 (R1)</h2>
+      <div class="questao">A Cia. W é controladora da Cia. Z desde 2023. O relacionamento entre as duas entidades foi divulgado nas demonstrações contábeis de 2023 e 2024, quando houve transações entre elas. No entanto, em 2025 não houve transações entre elas, de modo que o seu relacionamento não foi divulgado.
+
+De acordo com o Pronunciamento Técnico CPC 05 (R1) – Divulgação sobre Partes Relacionadas, o posicionamento está</div>
+      <div class="alternativas">
+        <div class="alt">(A) correto, uma vez que o relacionamento só deve ser divulgado quando há transações entre as entidades.</div>
+        <div class="alt">(B) correto, uma vez que o relacionamento só deve ser divulgado quando uma entidade obtém serviços de pessoal-chave da administração da outra.</div>
+        <div class="alt correta">(C) incorreto, uma vez que o relacionamento deve ser divulgado independentemente de ter havido transações.</div>
+        <div class="alt">(D) incorreto, uma vez que não há necessidade de divulgação do relacionamento em nenhum exercício.</div>
+        <div class="alt">(E) incorreto, uma vez que a ausência das transações representa mudança de política contábil.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s2" class="screen">
+    <div class="card">
+      <span class="badge">Resolução</span>
+      <h2 class="titulo">Ideia central do CPC 05</h2>
+      <div class="passo"><strong>Controladora e controlada são partes relacionadas.</strong> Esse relacionamento precisa ser divulgado porque pode afetar a análise dos usuários das demonstrações contábeis.</div>
+      <div class="formula">Controladora + Controlada = divulga sempre</div>
+      <div class="passo">A divulgação do relacionamento entre controladora e controlada não depende de ter havido compra, venda, empréstimo, prestação de serviço ou qualquer outra transação no período.</div>
+      <div class="passo">Logo, em 2025, mesmo sem transações entre Cia. W e Cia. Z, o relacionamento deveria continuar sendo divulgado.</div>
+    </div>
+  </section>
+
+  <section id="s3" class="screen">
+    <div class="card">
+      <span class="badge">Gabarito</span>
+      <h2 class="titulo">Conclusão</h2>
+      <div class="passo">O posicionamento da companhia está <strong>incorreto</strong>, porque o relacionamento entre controladora e controlada deve ser divulgado independentemente de terem ocorrido transações.</div>
+      <div class="gabarito">GABARITO<strong>C</strong></div>
+      <div class="passo"><strong>Macete FGV:</strong><br>Se a questão falar em controladora e controlada, marque a ideia de divulgação do relacionamento mesmo sem transação.</div>
+    </div>
+  </section>
+
+  <div class="sumario" id="dots"></div>
+  <div class="nav">
+    <button onclick="voltar()" id="btnVoltar">◀ Voltar</button>
+    <button onclick="reiniciar()">↻ Reiniciar</button>
+    <button onclick="avancar()" id="btnAvancar">Avançar ▶</button>
+  </div>
+</div>
+<script>
+let tela = Number(localStorage.getItem('tp_cpc05_tela') || 0);
+const liberado = localStorage.getItem('tp_cpc05_liberado') === 'sim';
+if(!liberado) tela = 0;
+const total = 4;
+function show(){
+  document.querySelectorAll('.screen').forEach((s,i)=>s.classList.toggle('active', i===tela));
+  document.getElementById('btnVoltar').disabled = tela===0;
+  document.getElementById('btnAvancar').disabled = tela===total-1 || (tela===0 && localStorage.getItem('tp_cpc05_liberado')!=='sim');
+  localStorage.setItem('tp_cpc05_tela', tela);
+  dots();
+}
+function dots(){
+  const d=document.getElementById('dots');
+  d.innerHTML='';
+  for(let i=0;i<total;i++){
+    const el=document.createElement('div');
+    el.className='dot'+(i===tela?' active':'');
+    d.appendChild(el);
+  }
+}
+function liberar(){
+  const nome=document.getElementById('nome').value.trim();
+  const whats=document.getElementById('whats').value.trim();
+  if(!nome || !whats){document.getElementById('erro').style.display='block';return;}
+  document.getElementById('erro').style.display='none';
+  const msg = 'Professor Moreira, estou acessando o material Treinamento Pesado.\n\nAluno: '+nome+'\nWhatsApp: '+whats+'\nAssunto: CPC 05 - Partes Relacionadas';
+  window.open('https://wa.me/5561985323574?text='+encodeURIComponent(msg),'_blank');
+  localStorage.setItem('tp_cpc05_liberado','sim');
+  tela=1;
+  show();
+}
+function avancar(){ if(tela<total-1){tela++;show();} }
+function voltar(){ if(tela>0){tela--;show();} }
+function reiniciar(){
+  tela = localStorage.getItem('tp_cpc05_liberado')==='sim' ? 1 : 0;
+  show();
+}
+show();
+</script>
+</body>
+</html>
